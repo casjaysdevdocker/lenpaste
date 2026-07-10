@@ -19,8 +19,8 @@ dockermgr update lenpaste
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/lenpaste/lenpaste/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/lenpaste/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/lenpaste/lenpaste/latest/rootfs"
+mkdir -p "/srv/$USER/docker/lenpaste/rootfs"
 git clone "https://github.com/dockermgr/lenpaste" "$HOME/.local/share/CasjaysDev/dockermgr/lenpaste"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/lenpaste/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=lenpaste
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/lenpaste/lenpaste/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/lenpaste/lenpaste/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/lenpaste/lenpaste/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/lenpaste/lenpaste/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
